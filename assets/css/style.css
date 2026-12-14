@@ -1,0 +1,281 @@
+/* ==========================================================================
+   ParkSmart - Shared Stylesheet (Member 4 Common UI)
+   ========================================================================== */
+
+:root {
+    --pms-navy: #0f2544;
+    --pms-navy-mid: #163a6b;
+    --pms-blue: #1d4ed8;
+    --pms-blue-hover: #1e40af;
+    --pms-blue-soft: #eff6ff;
+    --pms-cyan: #0ea5e9;
+    --pms-bg: #f4f7fb;
+    --pms-surface: #ffffff;
+    --pms-border: #e2e8f0;
+    --pms-text: #1e293b;
+    --pms-muted: #64748b;
+}
+
+body {
+    background-color: var(--pms-bg);
+    color: var(--pms-text);
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.55;
+}
+
+/* Auth standalone background */
+body.pms-auth-body {
+    background: linear-gradient(135deg, var(--pms-navy) 0%, var(--pms-blue) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 0;
+}
+
+/* Navbar */
+.pms-navbar {
+    background: linear-gradient(135deg, var(--pms-navy) 0%, var(--pms-navy-mid) 100%);
+    box-shadow: 0 2px 14px rgba(15, 37, 68, 0.16);
+}
+
+.pms-navbar .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    font-size: 1.2rem;
+}
+
+.pms-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.85rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pms-navbar .nav-link:hover,
+.pms-navbar .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.pms-role-badge {
+    font-size: 0.72rem;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    background-color: rgba(14, 165, 233, 0.2);
+    color: #bae6fd;
+    border: 1px solid rgba(186, 230, 253, 0.25);
+}
+
+/* Main Content */
+main.pms-main {
+    flex: 1;
+}
+
+/* Reusable Cards */
+.pms-card,
+.stat-card {
+    background-color: var(--pms-surface);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 0.9rem;
+    box-shadow: 0 4px 18px rgba(15, 37, 68, 0.06);
+}
+
+.pms-card-hover {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pms-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(15, 37, 68, 0.1);
+}
+
+.pms-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.pms-kpi-card {
+    border-top: 3px solid transparent;
+}
+
+.pms-kpi-primary { border-top-color: var(--pms-blue); }
+.pms-kpi-info    { border-top-color: var(--pms-cyan); }
+.pms-kpi-warning { border-top-color: #f59e0b; }
+.pms-kpi-success { border-top-color: #16a34a; }
+.pms-kpi-danger  { border-top-color: #dc2626; }
+.pms-kpi-dark    { border-top-color: var(--pms-navy); }
+
+/* Buttons */
+.pms-btn-primary {
+    background-color: var(--pms-blue);
+    border-color: var(--pms-blue);
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.pms-btn-primary:hover,
+.pms-btn-primary:focus {
+    background-color: var(--pms-blue-hover);
+    border-color: var(--pms-blue-hover);
+    color: #ffffff;
+}
+
+/* Forms & Validation */
+.form-control:focus,
+.form-select:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 0.2rem rgba(29, 78, 216, 0.16);
+}
+
+.pms-form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--pms-text);
+}
+
+/* Tables */
+.pms-table thead th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--pms-border);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+
+.pms-table tbody td {
+    vertical-align: middle;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    border-color: #f1f5f9;
+}
+
+/* Public Hero Section */
+.pms-hero {
+    background: linear-gradient(135deg, var(--pms-navy) 0%, #163a6b 55%, var(--pms-blue) 100%);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.pms-hero::after {
+    content: "";
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.25) 0%, rgba(14, 165, 233, 0) 70%);
+    pointer-events: none;
+}
+
+.pms-hero-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 1rem;
+}
+
+.pms-section-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--pms-blue);
+}
+
+.pms-step-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pms-navy), var(--pms-blue));
+    color: #ffffff;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+}
+
+/* Operator Slot Status Grid */
+.pms-slot-tile {
+    border-radius: 0.75rem;
+    padding: 0.85rem;
+    border: 1px solid var(--pms-border);
+    background-color: #ffffff;
+    transition: border-color 0.15s ease;
+}
+
+.pms-slot-tile.slot-available {
+    border-left: 4px solid #16a34a;
+}
+
+.pms-slot-tile.slot-occupied {
+    border-left: 4px solid #dc2626;
+    background-color: #fef2f2;
+}
+
+.pms-slot-tile.slot-maintenance {
+    border-left: 4px solid #f59e0b;
+    background-color: #fffbeb;
+}
+
+/* Footer */
+.pms-footer {
+    background-color: #ffffff;
+    border-top: 1px solid var(--pms-border);
+}
+
+.pms-footer a {
+    color: var(--pms-muted);
+    text-decoration: none;
+}
+
+.pms-footer a:hover {
+    color: var(--pms-blue);
+    text-decoration: underline;
+}
+
+/* Pagination */
+.pagination .page-link {
+    color: var(--pms-navy);
+    border-color: var(--pms-border);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--pms-blue);
+    border-color: var(--pms-blue);
+    color: #ffffff;
+}
+
+/* Admin Module Shared Helpers */
+.vehicle-item {
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.vehicle-item:last-child {
+    border-bottom: none;
+}
+
+.revenue-card {
+    border-left: 5px solid #198754;
+}
+

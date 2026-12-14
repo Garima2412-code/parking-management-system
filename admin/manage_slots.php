@@ -200,45 +200,10 @@ $slotResult = $conn->query($slotQuery);
 if (!$slotResult) {
     die("Unable to fetch parking slots: " . $conn->error);
 }
+$pageTitle = 'Manage Parking Slots';
+$useFluidContainer = true;
+require_once __DIR__ . '/../includes/header.php';
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Manage Parking Slots | ParkSmart</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-          rel="stylesheet">
-</head>
-
-<body class="bg-light">
-
-<nav class="navbar navbar-dark bg-dark px-4">
-
-    <a href="dashboard.php" class="navbar-brand fw-bold">
-        <i class="bi bi-p-square-fill me-2"></i>
-        ParkSmart Admin
-    </a>
-
-    <div class="text-white">
-        Welcome, <?php echo e($adminName); ?>
-
-        <a href="../auth/logout.php"
-           class="btn btn-outline-light btn-sm ms-2">
-            Logout
-        </a>
-    </div>
-
-</nav>
-
-<div class="container-fluid p-4">
 
     <!-- PAGE HEADER -->
 
@@ -594,9 +559,4 @@ if (!$slotResult) {
 
     </div>
 
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

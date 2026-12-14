@@ -109,6 +109,7 @@ $csrfToken = generateCsrfToken();
     <title>Register | ParkSmart</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="<?= e(appUrl('assets/css/style.css')) ?>" rel="stylesheet">
     <style>
         body {
             background: linear-gradient(135deg, #0f2544 0%, #1d4ed8 100%);
@@ -162,7 +163,7 @@ $csrfToken = generateCsrfToken();
                         </div>
                     <?php endif; ?>
 
-                    <form method="POST" action="" novalidate>
+                    <form method="POST" action="" data-validate="register" novalidate>
                         <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
 
                         <div class="mb-3">
@@ -218,6 +219,11 @@ $csrfToken = generateCsrfToken();
                     <div class="text-center mt-4 pt-3 border-top">
                         <span class="text-muted small">Already have an account?</span>
                         <a href="login.php" class="small fw-semibold text-decoration-none ms-1">Sign in here</a>
+                        <div class="mt-2">
+                            <a href="<?= e(appUrl('index.php')) ?>" class="small text-muted text-decoration-none">
+                                <i class="bi bi-arrow-left me-1"></i> Back to Home
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -225,5 +231,6 @@ $csrfToken = generateCsrfToken();
     </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?= e(appUrl('assets/js/validation.js')) ?>"></script>
 </body>
 </html>

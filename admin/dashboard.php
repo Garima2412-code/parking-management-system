@@ -25,34 +25,10 @@ $revenueResult = $conn->query("
     WHERE payment_status = 'Paid'
 ");
 $totalRevenue = $revenueResult->fetch_assoc()['revenue'];
+$pageTitle = 'Admin Dashboard';
+$useFluidContainer = true;
+require_once __DIR__ . '/../includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | ParkSmart</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-</head>
-
-<body class="bg-light">
-
-<nav class="navbar navbar-dark bg-dark px-4">
-    <span class="navbar-brand fw-bold">
-        <i class="bi bi-p-square-fill me-2"></i>ParkSmart Admin
-    </span>
-
-    <div class="text-white">
-        Welcome, <?php echo e($adminName); ?> |
-        <a href="../auth/logout.php" class="btn btn-outline-light btn-sm ms-2">
-            Logout
-        </a>
-    </div>
-</nav>
-
-<div class="container-fluid p-4">
 
     <h2 class="mb-4">Admin Dashboard</h2>
     <div class="row g-4">
@@ -137,7 +113,4 @@ $totalRevenue = $revenueResult->fetch_assoc()['revenue'];
 </div>
 </div>
 
-</div>
-
-</body>
-</html>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

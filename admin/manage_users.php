@@ -112,71 +112,10 @@ $totalVehicles = 0;
 foreach ($users as $user) {
     $totalVehicles += count($user['vehicles']);
 }
+$pageTitle = 'Manage Users';
+$useFluidContainer = true;
+require_once __DIR__ . '/../includes/header.php';
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Manage Users | ParkSmart Admin</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-          rel="stylesheet">
-
-    <style>
-        body {
-            background-color: #f4f6f9;
-        }
-
-        .stat-card {
-            border: none;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-        }
-
-        .user-name {
-            font-weight: 600;
-        }
-
-        .vehicle-item {
-            padding: 5px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .vehicle-item:last-child {
-            border-bottom: none;
-        }
-    </style>
-</head>
-
-<body>
-
-<!-- NAVBAR -->
-
-<nav class="navbar navbar-dark bg-dark px-4">
-
-    <a href="dashboard.php" class="navbar-brand fw-bold">
-        <i class="bi bi-p-square-fill me-2"></i>
-        ParkSmart Admin
-    </a>
-
-    <div class="text-white">
-        Welcome, <?php echo e($adminName); ?>
-
-        <a href="../auth/logout.php"
-           class="btn btn-outline-light btn-sm ms-2">
-            Logout
-        </a>
-    </div>
-
-</nav>
-
-<div class="container-fluid p-4">
 
     <!-- PAGE HEADER -->
 
@@ -458,9 +397,4 @@ foreach ($users as $user) {
 
     </div>
 
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
